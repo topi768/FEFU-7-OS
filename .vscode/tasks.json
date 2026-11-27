@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Лаба 1 - настройка",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "-S", "${workspaceFolder}/1",
+        "-B", "${workspaceFolder}/1/build-linux",
+        "-DCMAKE_BUILD_TYPE=Debug"
+      ],
+      "windows": {
+        "args": [
+          "-S", "${workspaceFolder}/1",
+          "-B", "${workspaceFolder}/1/build-windows",
+          "-G", "MinGW Makefiles",
+          "-DCMAKE_BUILD_TYPE=Debug"
+        ]
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Лаба 1 - сборка",
+      "type": "process",
+      "command": "cmake",
+      "args": ["--build", "${workspaceFolder}/1/build-linux"],
+      "windows": {
+        "args": ["--build", "${workspaceFolder}/1/build-windows"]
+      },
+      "dependsOn": "Лаба 1 - настройка",
+      "problemMatcher": "$gcc",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}

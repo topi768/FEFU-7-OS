@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Лаба 1 - GDB",
+      "type": "cppdbg",
+      "request": "launch",
+
+      // По умолчанию используем пути Ubuntu
+      "program": "${workspaceFolder}/1/build-linux/hello",
+
+      // Рабочая папка запускаемой программы
+      "cwd": "${workspaceFolder}/1",
+
+      // Перед запуском отладчика собираем программу с отладочной информацией
+      "preLaunchTask": "Лаба 1 - сборка",
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+
+      "externalConsole": false,
+
+      // В Windows заменяем только пути к программе и отладчику
+      "windows": {
+        "program": "${workspaceFolder}/1/build-windows/hello.exe",
+        "miDebuggerPath": "C:/Strawberry/c/bin/gdb.exe"
+      }
+    }
+  ]
+}

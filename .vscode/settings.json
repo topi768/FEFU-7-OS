@@ -1,0 +1,6 @@
+{
+  "cmake.sourceDirectory": "${workspaceFolder}/1",
+  "files.exclude": {
+    "**/*.log": false
+  }
+}
